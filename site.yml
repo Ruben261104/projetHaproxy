@@ -1,0 +1,8 @@
+- hosts: web
+  become: true
+  roles:
+    - webserver
+
+- import_playbook: playbooks/common.yml
+- import_playbook: playbooks/web.yml
+- import_playbook: playbooks/lb.yml

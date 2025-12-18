@@ -1,0 +1,19 @@
+- name: Installer nginx et déployer une page personnalisée
+  hosts: web
+  become: true
+
+  vars_files:
+    - vars.yml
+
+  tasks:
+    - name: Installer nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Déployer index.html personnalisé
+      template:
+        src: templates/index.html.j2
+        dest: /var/www/html/index.html
+        mode: "0644"

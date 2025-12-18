@@ -1,0 +1,11 @@
+[loadbalancers]
+lb1 ansible_host=108.129.204.130
+
+[webservers]
+web1 ansible_host=34.253.233.128
+web2 ansible_host=54.246.197.25
+
+[all:vars]
+ansible_user=ubuntu
+ansible_ssh_private_key_file=~/.ssh/haproxy.pem
+ansible_python_interpreter=/usr/bin/python3

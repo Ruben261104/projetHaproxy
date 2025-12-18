@@ -1,0 +1,15 @@
+# Secrets / clés
+*.pem
+*.key
+
+# Python venv (si tu en as)
+venv/
+.venv/
+__pycache__/
+
+# Ansible
+*.retry
+
+# OS
+.DS_Store
+

@@ -1,0 +1,2 @@
+haproxy_frontend_port: 80
+web_port: 80

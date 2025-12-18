@@ -1,0 +1,2 @@
+app_name: "MiniSite"
+message: "Bienvenue sur {{ inventory_hostname }}"

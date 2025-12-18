@@ -1,0 +1,3 @@
+app_name: "MiniSite"
+web_port: 80
+haproxy_frontend_port: 80

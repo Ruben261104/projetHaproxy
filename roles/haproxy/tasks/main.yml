@@ -1,0 +1,25 @@
+- name: Installer haproxy
+  apt:
+    name: haproxy
+    state: present
+    update_cache: yes
+- name: Stop and disable nginx if installed (port 80 must be free)
+  service:
+    name: nginx
+    state: stopped
+    enabled: no
+  ignore_errors: true
+
+
+- name: Déployer la configuration HAProxy
+  template:
+    src: haproxy.cfg.j2
+    dest: /etc/haproxy/haproxy.cfg
+    mode: "0644"
+  notify: restart haproxy
+
+- name: S'assurer que haproxy est démarré et activé
+  service:
+    name: haproxy
+    state: started
+    enabled: yes
